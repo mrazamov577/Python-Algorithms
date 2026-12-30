@@ -17,6 +17,27 @@ def binary_search(numbers: list[int], target: int) -> int:
     return match
 
 
+def search_range(numbers: list[int], target: int) -> tuple[int, int]:
+    """Return inclusive first and last indices in ascending order, or (-1, -1).
+
+    >>> search_range([1, 3, 3, 3, 7], 3)
+    (1, 3)
+    """
+    first = binary_search(numbers, target)
+    if first == -1:
+        return (-1, -1)
+
+    # Find the first value greater than target, or the end of the list.
+    left, right = first + 1, len(numbers)
+    while left < right:
+        mid = (left + right) // 2
+        if numbers[mid] <= target:
+            left = mid + 1
+        else:
+            right = mid
+    return (first, left - 1)
+
+
 if __name__ == '__main__':
     values = [2, 5, 8, 12, 16, 23, 38]
     assert binary_search(values, 12) == 3
@@ -27,6 +48,12 @@ if __name__ == '__main__':
     assert binary_search([1, 3, 3, 3, 7], 3) == 1
     assert binary_search([4, 4, 4], 4) == 0
     assert binary_search([-5, -2, -2], -2) == 1
+    assert search_range([], 2) == (-1, -1)
+    assert search_range(values, 10) == (-1, -1)
+    assert search_range(values, 12) == (3, 3)
+    assert search_range([1, 3, 3, 3, 7], 3) == (1, 3)
+    assert search_range([4, 4, 4], 4) == (0, 2)
+    assert search_range([-5, -2, -2], -2) == (1, 2)
     print('All binary search checks passed.')
 
 # Time complexity: O(log n); auxiliary space: O(1).

@@ -38,6 +38,16 @@ def search_range(numbers: list[int], target: int) -> tuple[int, int]:
     return (first, left - 1)
 
 
+def count_occurrences(numbers: list[int], target: int) -> int:
+    """Count matches in a sorted list without scanning the repeated values.
+
+    >>> count_occurrences([1, 3, 3, 3, 7], 3)
+    3
+    """
+    first, last = search_range(numbers, target)
+    return 0 if first == -1 else last - first + 1
+
+
 if __name__ == '__main__':
     values = [2, 5, 8, 12, 16, 23, 38]
     assert binary_search(values, 12) == 3
@@ -54,6 +64,10 @@ if __name__ == '__main__':
     assert search_range([1, 3, 3, 3, 7], 3) == (1, 3)
     assert search_range([4, 4, 4], 4) == (0, 2)
     assert search_range([-5, -2, -2], -2) == (1, 2)
+    assert count_occurrences([], 1) == 0
+    assert count_occurrences(values, 10) == 0
+    assert count_occurrences(values, 12) == 1
+    assert count_occurrences([-3, -3, -3, 2], -3) == 3
     print('All binary search checks passed.')
 
 # Time complexity: O(log n); auxiliary space: O(1).
